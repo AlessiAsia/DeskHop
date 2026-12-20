@@ -8,6 +8,6 @@ public enum StatoPrenotazione {
 
     CANCELLATA, //il cliente può cancellare la prenotazione fino a tre ore prima del suo inizio
 
-    SCADUTA, //una prenotazione risuta SCADUTA se è passata mezz'ora dal suo inizio e non è stata validata
+    SCADUTA, //una prenotazione risulta SCADUTA se è passata mezz'ora dal suo inizio e non è stata validata
     // una prenotazione scaduta implica un no-show del cliente
 }

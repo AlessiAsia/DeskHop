@@ -3,8 +3,8 @@ import java.time.LocalTime;
 
 public class FasciaOraria{
 
-    private LocalTime apertura;
-    private LocalTime chiusura;
+    private final LocalTime apertura;
+    private final LocalTime chiusura;
 
     public FasciaOraria(LocalTime apertura, LocalTime chiusura){
         if (apertura==null || chiusura==null){
@@ -29,28 +29,7 @@ public class FasciaOraria{
         return  this.chiusura;
     }
 
-    public void setApertura(LocalTime apertura){
-        if (apertura==null){
-            throw new IllegalArgumentException("L'orario di apertura non è definito correttamente");
-        }
-        if (apertura.isAfter(this.chiusura)){
-            throw new IllegalArgumentException("L'orario di apertura non può essere successivo all'orario di chiusura");
-        }
-        this.apertura=apertura;
-    }
-
-    public void setChiusura(LocalTime chiusura){
-        if (chiusura==null){
-            throw new IllegalArgumentException("L'orario di chiusura non è definito correttamente");
-        }
-        if (this.apertura.isAfter(chiusura)){
-            throw new IllegalArgumentException("L'orario di apertura non può essere successivo all'orario di chiusura");
-        }
-        this.chiusura=chiusura;
-    }
-
     public boolean orarioCompreso(LocalTime ora){
-        return ora!=null && !ora.isBefore(this.apertura) && !ora.isAfter(this.chiusura);
+        return (ora != null) && !ora.isBefore(this.apertura) && ora.isBefore(this.chiusura);
     }
-
 }

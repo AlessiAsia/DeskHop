@@ -16,24 +16,27 @@ public class Cliente {
 
     // costruttore per un cliente autenticato
     public Cliente(String username, String password, String email){
+        if (!isDefined(username) || !isDefined(password) || !isDefined(email)){
+            throw new IllegalArgumentException("Le credenziali passate non sono valide");
+        }
         this.username = username;
         this.password=password;
         this.email=email;
     }
 
     // funzione che ritorna true se il valore passato come parametro non è nullo o vuoto
-    public Boolean isDefined(String valore){
+    private boolean isDefined(String valore){
         return valore!=null && !valore.isBlank();
     }
 
     // funzione che ritorna true se il cliente è autenticato
-    public Boolean verificaAutentcazioneCliente(){
+    public boolean verificaAutenticazioneCliente(){
         return isDefined(username) && isDefined(password) && isDefined(email);
     }
 
-    // funzione che ritorna true se le credenziali pasate come parametri sono quelle corrette
+    // funzione che ritorna true se le credenziali passate come parametri sono quelle corrette
     public boolean verificaCredenziali(String username, String password){
-        return this.username!=null && this.password!=null && this.username.equals(username) && this.password.equals(password);
+        return isDefined(this.username) && isDefined(this.password) && isDefined(username) && isDefined(password) && this.username.equals(username) && this.password.equals(password);
     }
 
     public String getUsername(){ return username; }
@@ -45,10 +48,22 @@ public class Cliente {
     }
 
     public void setUsername(String username){
+        if (!isDefined(username)){
+            throw new IllegalArgumentException("Lo username passato non è valido");
+        }
         this.username=username;
     }
     public void setPassword(String password){
+        if (!isDefined(password)){
+            throw new IllegalArgumentException("La password passata non è valida");
+        }
         this.password=password;
     }
-    public void setEmail(String email){ this.email=email; }
+
+    public void setEmail(String email){
+        if (!isDefined(email)){
+            throw new IllegalArgumentException("La mail passata non è valida");
+        }
+        this.email=email;
+    }
 }
